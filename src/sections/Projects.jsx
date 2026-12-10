@@ -10,7 +10,6 @@ export default function Projects() {
     <Section
       id="projects"
       title="Featured projects"
-      intro="Sample projects shown as placeholders. Replace them in src/data/projects.js with your own work."
     >
       <div className="grid gap-6 md:grid-cols-2">
         {projects.map((p) => (

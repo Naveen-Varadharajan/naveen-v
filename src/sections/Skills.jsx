@@ -3,7 +3,7 @@ import Section from "../components/Section";
 
 export default function Skills() {
   return (
-    <Section id="skills" title="Skills and tools" intro="What I work with and what I'm learning next. Edit src/data/skills.js to match your own.">
+    <Section id="skills" title="Skills and tools">
       <div className="grid gap-px border border-edge bg-edge md:grid-cols-2">
         {skills.map((group, i) => (
           <div

@@ -1,0 +1,150 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --color-ink: #0d0e0b;
+  --color-panel: #151712;
+  --color-edge: #2a2d24;
+  --color-mute: #9a9f90;
+  --color-lime: #c6ff2e;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-ink);
+  color: #f4f5f0;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-lime);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-lime);
+  outline-offset: 3px;
+}
+
+/* Buttons and tags */
+.btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-md px-5 py-3 text-sm font-semibold transition-colors duration-200;
+}
+
+.btn-primary {
+  @apply bg-lime text-ink hover:bg-white;
+}
+
+.btn-ghost {
+  @apply border border-edge text-white hover:border-lime hover:text-lime;
+}
+
+.tag {
+  @apply rounded-md border border-edge px-2.5 py-1 text-xs text-mute;
+}
+
+/* Crop marks: a print-design detail used on framed items */
+.crop {
+  position: relative;
+}
+
+.crop::before,
+.crop::after {
+  content: "";
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--color-lime);
+  pointer-events: none;
+}
+
+.crop::before {
+  top: -10px;
+  left: -10px;
+  border-right: 0;
+  border-bottom: 0;
+}
+
+.crop::after {
+  bottom: -10px;
+  right: -10px;
+  border-left: 0;
+  border-top: 0;
+}
+
+/* Faint grid behind the hero */
+.grid-bg {
+  background-image: linear-gradient(var(--color-edge) 1px, transparent 1px), linear-gradient(90deg, var(--color-edge) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse at 70% 30%, #000 0%, transparent 70%);
+  opacity: .35;
+}
+
+/* One orchestrated page-load sequence (hero only) */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.rise {
+  opacity: 0;
+  animation: rise .8s cubic-bezier(.2, .7, .2, 1) forwards;
+}
+
+/* Keyword strip under the hero */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 32s linear infinite;
+}
+
+@keyframes ping-dot {
+
+  75%,
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+.ping {
+  animation: ping-dot 1.8s cubic-bezier(0, 0, .2, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .rise {
+    opacity: 1;
+    animation: none;
+  }
+
+  .marquee-track,
+  .ping {
+    animation: none;
+  }
+
+  * {
+    transition-duration: .01ms !important;
+  }
+}
